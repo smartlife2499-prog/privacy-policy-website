@@ -4,382 +4,521 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy — Python Quizy</title>
-<meta name="description" content="Privacy Policy for the Python Quizy app.">
+<meta name="description" content="Privacy Policy for Python Quizy, including local quiz progress and Google Play Billing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --ink:#16232e;
-    --ink-soft:#3d4f5c;
-    --paper:#f5f7f7;
-    --paper-raised:#ffffff;
-    --line:#dfe6e6;
-    --py-blue:#2f7ea3;
-    --py-blue-deep:#1c5878;
-    --py-yellow:#f2b705;
-    --good:#1f7a4d;
-    --good-bg:#e7f5ec;
-    --mono:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --sans:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  :root {
+    --ink: #16232e;
+    --ink-soft: #3d4f5c;
+    --paper: #f5f7f7;
+    --paper-raised: #ffffff;
+    --line: #dfe6e6;
+    --py-blue: #2f7ea3;
+    --py-blue-deep: #1c5878;
+    --py-yellow: #f2b705;
+    --good: #1f7a4d;
+    --good-bg: #e7f5ec;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
-  *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;}
-
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    line-height:1.65;
-    font-size:16px;
+  * {
+    box-sizing: border-box;
   }
 
-  a{color:var(--py-blue-deep);}
-  a:hover{color:var(--py-blue);}
-  a:focus-visible, button:focus-visible, summary:focus-visible{
-    outline:3px solid var(--py-yellow);
-    outline-offset:2px;
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
 
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    font-size: 16px;
   }
 
-  /* ---------- Header / hero ---------- */
-  header.hero{
+  a {
+    color: var(--py-blue-deep);
+    overflow-wrap: anywhere;
+  }
+
+  a:hover {
+    color: var(--py-blue);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--py-yellow);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  /* Header */
+
+  header.hero {
     background:
       radial-gradient(1200px 500px at 15% -10%, rgba(242,183,5,0.16), transparent 60%),
       linear-gradient(180deg, var(--ink) 0%, #1c2c38 100%);
-    color:#eef3f4;
+    color: #eef3f4;
     padding: clamp(28px, 6vw, 56px) 20px clamp(40px, 8vw, 72px);
   }
-  .hero-inner{
-    max-width:920px;
-    margin:0 auto;
-  }
-  .badge{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    font-family:var(--mono);
-    font-size:12.5px;
-    letter-spacing:0.04em;
-    color:#bcd7e2;
-    background:rgba(47,126,163,0.18);
-    border:1px solid rgba(47,126,163,0.45);
-    padding:5px 10px;
-    border-radius:999px;
-    margin-bottom:18px;
-  }
-  .badge .dot{
-    width:7px;height:7px;border-radius:50%;
-    background:var(--py-yellow);
-    box-shadow:0 0 0 3px rgba(242,183,5,0.2);
-  }
-  h1.title{
-    font-family:var(--mono);
-    font-weight:700;
-    font-size:clamp(28px, 5.2vw, 44px);
-    line-height:1.15;
-    margin:0 0 12px;
-    letter-spacing:-0.01em;
-  }
-  .hero p.lede{
-    max-width:60ch;
-    color:#c6d3d8;
-    font-size:clamp(15px, 2.4vw, 17.5px);
-    margin:0 0 28px;
-  }
-  .meta-row{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px 22px;
-    font-size:13.5px;
-    color:#9db2bb;
-    font-family:var(--mono);
-  }
-  .meta-row strong{color:#e8eef0; font-weight:600;}
 
-  /* Terminal-style summary card — the signature element */
-  .terminal{
-    margin-top:32px;
-    background:#0f1a22;
-    border:1px solid #26414f;
-    border-radius:12px;
-    overflow:hidden;
-    box-shadow:0 24px 60px -30px rgba(0,0,0,0.7);
-  }
-  .term-bar{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    padding:11px 14px;
-    background:#13232c;
-    border-bottom:1px solid #26414f;
-  }
-  .term-dot{width:10px;height:10px;border-radius:50%;}
-  .term-dot.r{background:#e5645a;}
-  .term-dot.y{background:#e6b450;}
-  .term-dot.g{background:#4fbf67;}
-  .term-label{
-    margin-left:8px;
-    font-family:var(--mono);
-    font-size:12px;
-    color:#7d99a5;
-  }
-  .term-body{
-    padding:18px 20px 22px;
-    font-family:var(--mono);
-    font-size:13.5px;
-    overflow-x:auto;
-  }
-  .term-body .line{white-space:pre; margin:0 0 6px;}
-  .term-prompt{color:#4fbf9f;}
-  .term-key{color:#7fb8d6;}
-  .term-val-true{color:#e6b450;}
-  .term-val-false{color:#4fbf67;}
-  .term-comment{color:#5c7480;}
-
-  /* ---------- Layout ---------- */
-  .wrap{
-    max-width:920px;
-    margin:0 auto;
-    padding:0 20px;
-  }
-  .layout{
-    display:grid;
-    grid-template-columns: 220px 1fr;
-    gap:48px;
-    padding:44px 0 90px;
-    align-items:start;
-  }
-  @media (max-width: 800px){
-    .layout{grid-template-columns: 1fr; gap:0; padding-top:28px;}
+  .hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
   }
 
-  /* Table of contents (sticky on desktop, collapsible on mobile) */
-  nav.toc{
-    position:sticky;
-    top:20px;
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: #bcd7e2;
+    background: rgba(47,126,163,0.18);
+    border: 1px solid rgba(47,126,163,0.45);
+    padding: 5px 10px;
+    border-radius: 999px;
+    margin-bottom: 18px;
   }
-  nav.toc .toc-title{
-    font-family:var(--mono);
-    font-size:12px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:#7d8f97;
-    margin-bottom:12px;
-  }
-  nav.toc ol{
-    list-style:none;
-    margin:0; padding:0;
-    border-left:2px solid var(--line);
-  }
-  nav.toc li{margin:0;}
-  nav.toc a{
-    display:block;
-    padding:7px 0 7px 14px;
-    font-size:13.5px;
-    color:var(--ink-soft);
-    text-decoration:none;
-    border-left:2px solid transparent;
-    margin-left:-2px;
-  }
-  nav.toc a:hover{color:var(--py-blue-deep); border-left-color:var(--py-blue);}
 
-  @media (max-width: 800px){
-    nav.toc{position:static; margin-bottom:8px;}
-    details.toc-mobile{
-      background:var(--paper-raised);
-      border:1px solid var(--line);
-      border-radius:10px;
-      padding:4px 16px;
+  .badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--py-yellow);
+    box-shadow: 0 0 0 3px rgba(242,183,5,0.2);
+  }
+
+  h1.title {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(28px, 5.2vw, 44px);
+    line-height: 1.15;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero p.lede {
+    max-width: 60ch;
+    color: #c6d3d8;
+    font-size: clamp(15px, 2.4vw, 17.5px);
+    margin: 0 0 28px;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-size: 13.5px;
+    color: #9db2bb;
+    font-family: var(--mono);
+  }
+
+  .meta-row strong {
+    color: #e8eef0;
+    font-weight: 600;
+  }
+
+  /* Terminal summary */
+
+  .terminal {
+    margin-top: 32px;
+    background: #0f1a22;
+    border: 1px solid #26414f;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -30px rgba(0,0,0,0.7);
+  }
+
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    background: #13232c;
+    border-bottom: 1px solid #26414f;
+  }
+
+  .term-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .term-dot.r { background: #e5645a; }
+  .term-dot.y { background: #e6b450; }
+  .term-dot.g { background: #4fbf67; }
+
+  .term-label {
+    margin-left: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #7d99a5;
+  }
+
+  .term-body {
+    padding: 18px 20px 22px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    overflow-x: auto;
+  }
+
+  .term-body .line {
+    white-space: pre;
+    margin: 0 0 6px;
+  }
+
+  .term-prompt { color: #4fbf9f; }
+  .term-key { color: #7fb8d6; }
+  .term-val-true { color: #e6b450; }
+  .term-val-false { color: #4fbf67; }
+  .term-comment { color: #8ca4ad; }
+
+  /* Layout */
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 48px;
+    padding: 44px 0 90px;
+    align-items: start;
+  }
+
+  @media (max-width: 800px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-top: 28px;
     }
-    details.toc-mobile summary{
-      cursor:pointer;
-      padding:12px 0;
-      font-family:var(--mono);
-      font-size:13px;
-      letter-spacing:0.04em;
-      text-transform:uppercase;
-      color:var(--py-blue-deep);
-      font-weight:600;
+  }
+
+  /* Table of contents */
+
+  nav.toc {
+    position: sticky;
+    top: 20px;
+  }
+
+  nav.toc .toc-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7d8f97;
+    margin-bottom: 12px;
+  }
+
+  nav.toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px solid var(--line);
+  }
+
+  nav.toc li {
+    margin: 0;
+  }
+
+  nav.toc a {
+    display: block;
+    padding: 7px 0 7px 14px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    margin-left: -2px;
+  }
+
+  nav.toc a:hover {
+    color: var(--py-blue-deep);
+    border-left-color: var(--py-blue);
+  }
+
+  @media (max-width: 800px) {
+    nav.toc {
+      position: static;
+      margin-bottom: 8px;
     }
-    nav.toc ol{border-left:none; padding-bottom:8px;}
-    nav.toc a{padding-left:10px; border-left:2px solid var(--line);}
+
+    details.toc-mobile {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px 16px;
+      margin-bottom: 24px;
+    }
+
+    details.toc-mobile summary {
+      cursor: pointer;
+      padding: 12px 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--py-blue-deep);
+      font-weight: 600;
+    }
+
+    nav.toc ol {
+      border-left: none;
+      padding-bottom: 8px;
+    }
+
+    nav.toc a {
+      padding-left: 10px;
+      border-left: 2px solid var(--line);
+    }
   }
 
-  /* ---------- Article ---------- */
-  main article{min-width:0;}
+  /* Article */
 
-  .callout{
-    background:var(--good-bg);
-    border:1px solid #bfe3cc;
-    border-left:4px solid var(--good);
-    border-radius:10px;
-    padding:16px 18px;
-    margin:0 0 40px;
-    font-size:15px;
-  }
-  .callout strong{color:var(--good);}
-
-  section{
-    padding-top:8px;
-    margin-bottom:40px;
-    scroll-margin-top:20px;
-  }
-  section h2{
-    font-family:var(--mono);
-    font-size:clamp(19px, 3vw, 22px);
-    display:flex;
-    align-items:baseline;
-    gap:10px;
-    margin:0 0 14px;
-    padding-bottom:10px;
-    border-bottom:1px solid var(--line);
-  }
-  section h2 .num{
-    color:var(--py-blue);
-    font-weight:700;
-  }
-  section h3{
-    font-family:var(--mono);
-    font-size:15px;
-    color:var(--ink);
-    margin:22px 0 8px;
-  }
-  section p{margin:0 0 14px; color:var(--ink-soft);}
-  section ul{margin:0 0 14px; padding-left:22px; color:var(--ink-soft);}
-  section li{margin-bottom:6px;}
-  section li::marker{color:var(--py-blue);}
-  code, .inline-code{
-    font-family:var(--mono);
-    font-size:0.9em;
-    background:#eef2f2;
-    border:1px solid var(--line);
-    padding:1px 6px;
-    border-radius:5px;
-    color:var(--py-blue-deep);
+  main article {
+    min-width: 0;
   }
 
-  table.data-table{
-    width:100%;
-    border-collapse:collapse;
-    margin:12px 0 20px;
-    font-size:14px;
-    background:var(--paper-raised);
-    border:1px solid var(--line);
-    border-radius:10px;
-    overflow:hidden;
-  }
-  table.data-table th, table.data-table td{
-    text-align:left;
-    padding:11px 14px;
-    border-bottom:1px solid var(--line);
-    vertical-align:top;
-  }
-  table.data-table th{
-    font-family:var(--mono);
-    font-size:12px;
-    letter-spacing:0.04em;
-    text-transform:uppercase;
-    color:#7d8f97;
-    background:#eef2f2;
-  }
-  table.data-table tr:last-child td{border-bottom:none;}
-
-  .xmark, .check{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    font-family:var(--mono);
-    font-size:13px;
-    font-weight:600;
-  }
-  .xmark{color:#c0392b;}
-  .check{color:var(--good);}
-
-  .card-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(210px,1fr));
-    gap:14px;
-    margin:14px 0 20px;
-  }
-  .card{
-    background:var(--paper-raised);
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:16px;
-  }
-  .card .icon{
-    font-family:var(--mono);
-    font-size:12px;
-    color:#7d8f97;
-    text-transform:uppercase;
-    letter-spacing:0.05em;
-    margin-bottom:8px;
-  }
-  .card p{margin:0; font-size:14px; color:var(--ink-soft);}
-
-  .placeholder{
-    background:#fff6df;
-    border:1px dashed #dcb245;
-    color:#7a5b09;
-    padding:2px 8px;
-    border-radius:6px;
-    font-family:var(--mono);
-    font-size:0.92em;
+  .callout {
+    background: var(--good-bg);
+    border: 1px solid #bfe3cc;
+    border-left: 4px solid var(--good);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 0 0 40px;
+    font-size: 15px;
   }
 
-  footer{
-    border-top:1px solid var(--line);
-    padding:26px 20px 40px;
-    text-align:center;
-    color:#7d8f97;
-    font-size:13px;
+  .callout strong {
+    color: var(--good);
   }
-  footer .wrap{padding:0;}
 
-  ::selection{background:rgba(47,126,163,0.25);}
+  section {
+    padding-top: 8px;
+    margin-bottom: 40px;
+    scroll-margin-top: 20px;
+  }
+
+  section h2 {
+    font-family: var(--mono);
+    font-size: clamp(19px, 3vw, 22px);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  section h2 .num {
+    color: var(--py-blue);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  section h3 {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--ink);
+    margin: 22px 0 8px;
+  }
+
+  section p {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+  }
+
+  section ul {
+    margin: 0 0 14px;
+    padding-left: 22px;
+    color: var(--ink-soft);
+  }
+
+  section li {
+    margin-bottom: 6px;
+  }
+
+  section li::marker {
+    color: var(--py-blue);
+  }
+
+  code,
+  .inline-code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    background: #eef2f2;
+    border: 1px solid var(--line);
+    padding: 1px 6px;
+    border-radius: 5px;
+    color: var(--py-blue-deep);
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 20px;
+    font-size: 14px;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  table.data-table th,
+  table.data-table td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  table.data-table th {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #7d8f97;
+    background: #eef2f2;
+  }
+
+  table.data-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .xmark,
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .xmark { color: #c0392b; }
+  .check { color: var(--good); }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 14px 0 20px;
+  }
+
+  .card {
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .card .icon {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #7d8f97;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 20px 40px;
+    text-align: center;
+    color: #7d8f97;
+    font-size: 13px;
+  }
+
+  footer .wrap {
+    padding: 0;
+  }
+
+  ::selection {
+    background: rgba(47,126,163,0.25);
+  }
 </style>
 </head>
+
 <body>
 
 <header class="hero">
   <div class="hero-inner">
-    <span class="badge"><span class="dot"></span>PRIVACY POLICY</span>
+
+    <span class="badge">
+      <span class="dot"></span>
+      PRIVACY POLICY
+    </span>
+
     <h1 class="title">Python Quizy — Privacy Policy</h1>
+
     <p class="lede">
-      Python Quizy is a self-contained quiz app for practicing Python. This page explains,
-      in plain language, what the app does and does not do with your information.
+      Python Quizy is an offline-first learning app for practicing Python.
+      This policy explains how the app handles quiz progress and optional
+      premium purchases made through Google Play Billing on Android.
     </p>
+
     <div class="meta-row">
-      <span><strong>Effective date:</strong> August 29, 2026</span>
-      <span><strong>Last updated:</strong> August 29, 2026</span>
-      <span><strong>Applies to:</strong> Python Quizy (Android, iOS, and desktop builds)</span>
+      <span><strong>Effective date:</strong> October 27, 2026</span>
+      <span><strong>Last updated:</strong> October 27, 2026</span>
+      <span><strong>Applies to:</strong> Python Quizy on supported platforms</span>
     </div>
 
     <div class="terminal">
+
       <div class="term-bar">
-        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+        <span class="term-dot r"></span>
+        <span class="term-dot y"></span>
+        <span class="term-dot g"></span>
         <span class="term-label">python3 — privacy_summary.py</span>
       </div>
+
       <div class="term-body">
-        <p class="line"><span class="term-prompt">&gt;&gt;&gt;</span> <span class="term-key">personal_data_collected</span></p>
-        <p class="line">[]  <span class="term-comment"># nothing is collected, ever</span></p>
-        <p class="line"><span class="term-prompt">&gt;&gt;&gt;</span> <span class="term-key">quiz_data_leaves_this_device</span></p>
-        <p class="line"><span class="term-val-false">False</span></p>
+        <p class="line"><span class="term-prompt">&gt;&gt;&gt;</span> <span class="term-key">quiz_progress_storage</span></p>
+        <p class="line">'Local device storage'</p>
+
         <p class="line"><span class="term-prompt">&gt;&gt;&gt;</span> <span class="term-key">accounts_or_sign_in_required</span></p>
         <p class="line"><span class="term-val-false">False</span></p>
-        <p class="line"><span class="term-prompt">&gt;&gt;&gt;</span> <span class="term-key">ads_or_analytics_sdks</span></p>
-        <p class="line"><span class="term-val-false">False</span></p>
-        <p class="line"><span class="term-prompt">&gt;&gt;&gt;</span> <span class="term-key">internet_permission_declared</span></p>
-        <p class="line"><span class="term-val-true">True</span>  <span class="term-comment"># used only to open this page from the in-app "Privacy Policy" button</span></p>
-        <p class="line"><span class="term-prompt">&gt;&gt;&gt;</span> <span class="term-key">quiz_progress_storage</span></p>
-        <p class="line">'local SQLite database, on-device only'</p>
+
+        <p class="line"><span class="term-prompt">&gt;&gt;&gt;</span> <span class="term-key">advertising</span></p>
+        <p class="line"><span class="term-val-false">False</span> <span class="term-comment"># if no advertising SDK is included</span></p>
+
+        <p class="line"><span class="term-prompt">&gt;&gt;&gt;</span> <span class="term-key">android_in_app_purchases</span></p>
+        <p class="line"><span class="term-val-true">True</span> <span class="term-comment"># Google Play Billing</span></p>
+
+        <p class="line"><span class="term-prompt">&gt;&gt;&gt;</span> <span class="term-key">purchase_status</span></p>
+        <p class="line">'Checked to determine premium access'</p>
       </div>
+
     </div>
   </div>
 </header>
@@ -387,36 +526,38 @@
 <div class="wrap">
   <div class="layout">
 
-    <!-- Desktop sticky TOC -->
-    <nav class="toc" aria-label="Table of contents">
+    <!-- Desktop table of contents -->
+    <nav class="toc" aria-label="Table of contents" id="desktop-toc">
       <div class="toc-title">On this page</div>
       <ol>
         <li><a href="#overview">1. Overview</a></li>
         <li><a href="#what-we-store">2. What the app stores</a></li>
-        <li><a href="#network-use">3. Internet access &amp; what we don't do</a></li>
-        <li><a href="#where-stored">4. Where your data lives</a></li>
-        <li><a href="#permissions">5. Device permissions</a></li>
-        <li><a href="#your-choices">6. Your choices &amp; deleting data</a></li>
-        <li><a href="#children">7. Children's privacy</a></li>
-        <li><a href="#changes">8. Changes to this policy</a></li>
-        <li><a href="#contact">9. Contact us</a></li>
+        <li><a href="#network-use">3. Internet access</a></li>
+        <li><a href="#purchases">4. In-app purchases</a></li>
+        <li><a href="#where-stored">5. Where your data lives</a></li>
+        <li><a href="#permissions">6. Device permissions</a></li>
+        <li><a href="#your-choices">7. Your choices</a></li>
+        <li><a href="#children">8. Children's privacy</a></li>
+        <li><a href="#changes">9. Policy changes</a></li>
+        <li><a href="#contact">10. Contact us</a></li>
       </ol>
     </nav>
 
-    <!-- Mobile collapsible TOC -->
-    <details class="toc-mobile" style="display:none;">
+    <!-- Mobile table of contents -->
+    <details class="toc-mobile" id="mobile-toc" style="display:none;">
       <summary>On this page</summary>
       <nav class="toc" aria-label="Table of contents (mobile)">
         <ol>
           <li><a href="#overview">1. Overview</a></li>
           <li><a href="#what-we-store">2. What the app stores</a></li>
-          <li><a href="#network-use">3. Internet access &amp; what we don't do</a></li>
-          <li><a href="#where-stored">4. Where your data lives</a></li>
-          <li><a href="#permissions">5. Device permissions</a></li>
-          <li><a href="#your-choices">6. Your choices &amp; deleting data</a></li>
-          <li><a href="#children">7. Children's privacy</a></li>
-          <li><a href="#changes">8. Changes to this policy</a></li>
-          <li><a href="#contact">9. Contact us</a></li>
+          <li><a href="#network-use">3. Internet access</a></li>
+          <li><a href="#purchases">4. In-app purchases</a></li>
+          <li><a href="#where-stored">5. Where your data lives</a></li>
+          <li><a href="#permissions">6. Device permissions</a></li>
+          <li><a href="#your-choices">7. Your choices</a></li>
+          <li><a href="#children">8. Children's privacy</a></li>
+          <li><a href="#changes">9. Policy changes</a></li>
+          <li><a href="#contact">10. Contact us</a></li>
         </ol>
       </nav>
     </details>
@@ -425,202 +566,420 @@
       <article>
 
         <div class="callout">
-          <strong>Short version:</strong> Python Quizy does not collect, transmit, or share any
-          personal information. Your quiz progress is saved only in a small database stored on
-          your own device. There are no accounts, no ads, and no analytics. The app requests
-          internet access for one narrow purpose — opening this Privacy Policy page in a browser
-          or in-app viewer when you tap the "Privacy Policy" link in the app's settings — and for
-          nothing else.
+          <strong>Short version:</strong>
+          Python Quizy stores quiz progress on your device. The app does not
+          require a separate account or sign-in. On Android, the app offers
+          an optional one-time premium purchase through Google Play Billing.
+          Google Play processes the payment, and the app uses billing
+          information to determine whether premium features should be unlocked.
+          Google may process purchase information under its own privacy policy.
+          See the sections below for more details.
         </div>
 
         <section id="overview">
           <h2><span class="num">1.</span> Overview</h2>
+
           <p>
-            Python Quizy ("the app," "we," "our") is an offline-first quiz app that helps people
-            practice Python programming concepts. This Privacy Policy describes what
-            information the app handles and how, so you can use it with confidence.
+            Python Quizy ("the app," "we," or "our") is an educational app
+            that helps people learn and practice Python programming through
+            quizzes and other learning activities.
           </p>
+
           <p>
-            Almost everything in the app works entirely on your device and never connects to a
-            server we operate, so most of the categories that a typical privacy policy has to
-            cover — account data, cookies, cross-app tracking, ad identifiers — simply don't
-            apply here. The one exception is described in Section 3: the app can open this page
-            over the internet when you choose to view it. The sections below spell out exactly
-            what does and doesn't happen.
+            Quiz progress is designed to be stored locally on your device.
+            On Android, the app also uses Google Play Billing to offer an
+            optional one-time purchase that unlocks premium learning content.
+            This policy explains how local app data and purchase-related
+            information are handled.
+          </p>
+
+          <p>
+            The app does not require users to create a separate Python Quizy
+            account. Google Play may use the Google account associated with
+            the user's device to process and manage purchases.
           </p>
         </section>
 
         <section id="what-we-store">
           <h2><span class="num">2.</span> What the app stores</h2>
+
           <p>
-            The app keeps a small local database file (<code>pyquizy_progress.db</code>) so your
-            progress is still there the next time you open the app. This database contains only
-            the following:
+            Python Quizy uses local device storage to maintain learning
+            progress and app settings. Depending on the features used,
+            this may include:
           </p>
+
           <table class="data-table">
             <thead>
-              <tr><th>Data</th><th>Purpose</th><th>Leaves your device?</th></tr>
+              <tr>
+                <th>Information</th>
+                <th>Purpose</th>
+                <th>Storage and handling</th>
+              </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Which quiz questions you've checked off as "done," by topic</td>
-                <td>Shows your progress bar and lets you pick up where you left off</td>
-                <td><span class="xmark">✕ No</span></td>
+                <td>Quiz completion and learning progress</td>
+                <td>Displays progress and helps you continue learning.</td>
+                <td>Designed to be stored locally on your device.</td>
               </tr>
               <tr>
-                <td>A single flag noting whether you've seen the app's onboarding screens</td>
-                <td>Avoids showing the welcome screens more than once</td>
-                <td><span class="xmark">✕ No</span></td>
+                <td>App preferences and onboarding status</td>
+                <td>Remembers certain app settings and whether introductory screens have been shown.</td>
+                <td>Stored locally where required by the app.</td>
+              </tr>
+              <tr>
+                <td>Premium purchase status</td>
+                <td>Determines whether premium learning features should be available.</td>
+                <td>Checked through Google Play Billing; any local caching or additional storage depends on the implementation.</td>
               </tr>
             </tbody>
           </table>
+
           <p>
-            That's the complete list of data the app stores. The app does not ask for your name,
-            email address, location, photos, contacts, or any other personal information,
-            because it doesn't need any of that to work.
+            Python Quizy does not ask users to provide their name, email
+            address, location, photos, or contacts to use its learning
+            features. Google Play may separately process account and
+            transaction information when a user makes a purchase.
+          </p>
+
+          <p>
+            This description covers the app's intended data handling.
+            Information processed by Google Play or other included services
+            is also subject to the applicable third-party privacy policies.
           </p>
         </section>
 
         <section id="network-use">
-          <h2><span class="num">3.</span> Internet access &amp; what we don't do</h2>
+          <h2><span class="num">3.</span> Internet access and third-party services</h2>
+
           <p>
-            Python Quizy declares the device's internet permission for one specific, limited
-            purpose: when you tap the <strong>"Privacy Policy"</strong> link in the app's
-            settings screen, the app opens this page in your browser or an in-app web view. That
-            request only loads this static page — it does not send your quiz progress, device
-            identifiers, or any other app data along with it. Outside of that one action, the
-            app makes no network requests of its own.
+            Python Quizy may use internet connectivity to open this Privacy
+            Policy and to support Google Play Billing on Android. Google
+            Play Billing requires communication with Google Play to retrieve
+            product information and check purchase status.
           </p>
+
+          <p>
+            When billing is used, Google Play and the billing components
+            included in the app may process information needed to retrieve
+            product details, complete purchases, and verify whether premium
+            access is available.
+          </p>
+
           <div class="card-grid">
+
             <div class="card">
-              <div class="icon">✕ Accounts</div>
-              <p>No sign-up, no login, no user profiles. You can start quizzing immediately.</p>
+              <div class="icon">Accounts</div>
+              <p>
+                The app does not require a separate Python Quizy account
+                or sign-in.
+              </p>
             </div>
+
             <div class="card">
-              <div class="icon">✕ Data transmission</div>
-              <p>Quiz progress and app settings are never uploaded, synced, or sent to us or anyone else.</p>
+              <div class="icon">Quiz progress</div>
+              <p>
+                Learning progress is designed to remain on your device
+                rather than being uploaded to a Python Quizy server.
+              </p>
             </div>
+
             <div class="card">
-              <div class="icon">✕ Analytics / tracking</div>
-              <p>No analytics SDKs, crash reporters, or behavioral tracking are included in the app.</p>
+              <div class="icon">Billing</div>
+              <p>
+                Google Play Billing is used on Android to process optional
+                premium purchases and check purchase status.
+              </p>
             </div>
+
             <div class="card">
-              <div class="icon">✕ Advertising</div>
-              <p>No ads, no ad networks, no advertising identifiers are collected or used.</p>
+              <div class="icon">Advertising</div>
+              <p>
+                The app is not intended to display advertising. This
+                statement should be reviewed if advertising SDKs or
+                advertising features are added.
+              </p>
             </div>
+
             <div class="card">
-              <div class="icon">✕ Third-party sharing</div>
-              <p>Since nothing is collected, there is nothing to sell, share, or hand over to third parties.</p>
+              <div class="icon">Data sharing</div>
+              <p>
+                Purchase-related information may be processed by Google
+                Play as part of its billing services.
+              </p>
             </div>
+
             <div class="card">
-              <div class="icon">✕ Cloud sync</div>
-              <p>Progress is not backed up to any cloud service by the app itself.</p>
+              <div class="icon">Cloud sync</div>
+              <p>
+                The app does not provide its own cloud-based quiz progress
+                synchronization unless a future version adds that feature.
+              </p>
             </div>
+
           </div>
+
+          <p>
+            The precise network activity and information processed depend
+            on the app version, its billing extension, and the services
+            included in the build.
+          </p>
+        </section>
+
+        <section id="purchases">
+          <h2><span class="num">4.</span> In-app purchases and Google Play Billing</h2>
+
+          <h3>Premium purchase</h3>
+
+          <p>
+            Python Quizy offers an optional one-time premium purchase on
+            Android. Purchasing premium unlocks additional learning
+            features and educational content available in the app.
+            It is a one-time purchase, not a recurring subscription.
+          </p>
+
+          <p>
+            The purchase price is displayed through Google Play at the
+            time of purchase and may vary by country or currency.
+          </p>
+
+          <h3>Payment processing</h3>
+
+          <p>
+            Payments are processed by Google Play Billing. Python Quizy
+            does not directly collect users' payment card numbers or
+            payment credentials through its own payment form.
+          </p>
+
+          <p>
+            Google may process payment, account, transaction, and purchase
+            information according to its own privacy policy and applicable
+            terms. Users should review Google's policies for details about
+            how Google handles that information.
+          </p>
+
+          <h3>Purchase verification and premium access</h3>
+
+          <p>
+            The app uses purchase information made available through
+            Google Play Billing to determine whether a premium purchase
+            has been completed and whether premium features should be
+            unlocked. The app may check purchase status when it starts
+            or reopens so that an existing purchase can be recognized.
+          </p>
+
+          <p>
+            The billing implementation may temporarily retain purchase
+            status or related information on the device. The exact
+            information retained depends on the implementation.
+          </p>
+
+          <h3>Refunds and purchase management</h3>
+
+          <p>
+            Purchases are subject to the applicable Google Play payment,
+            cancellation, and refund terms. For information about
+            requesting a refund, visit
+            <a href="https://support.google.com/googleplay/answer/2479637"
+               target="_blank" rel="noopener noreferrer">Google Play refund information</a>.
+          </p>
+
+          <p>
+            For information about Google's handling of personal information,
+            visit the
+            <a href="https://policies.google.com/privacy"
+               target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+          </p>
         </section>
 
         <section id="where-stored">
-          <h2><span class="num">4.</span> Where your data lives</h2>
+          <h2><span class="num">5.</span> Where your data lives</h2>
+
           <p>
-            All app data is stored in a private, sandboxed folder that the operating system
-            allocates to Python Quizy on your device:
+            Quiz progress and app settings are designed to be stored in
+            app-specific storage on your device.
           </p>
+
           <ul>
-            <li><strong>Mobile (Android/iOS):</strong> the app's private, app-scoped storage area, which other apps cannot read.</li>
-            <li><strong>Desktop:</strong> a folder alongside the app on your computer.</li>
+            <li>
+              <strong>Android and iOS:</strong>
+              App-specific storage managed by the operating system.
+            </li>
+            <li>
+              <strong>Desktop:</strong>
+              Local storage used by the desktop version, where supported.
+            </li>
           </ul>
+
           <p>
-            This data never travels anywhere else — the app's internet permission (Section 3) is
-            used only to open this Privacy Policy page, not to move your progress data off your
-            device. We — the developer — cannot see your quiz data, because it's never
-            transmitted to us. If you use your device's built-in backup feature (such as an
-            OS-level phone backup), your progress database may be included in that backup the
-            same way any other app's local files would be; that backup is controlled by your
-            device's operating system and account settings, not by Python Quizy.
+            Python Quizy does not operate a server for storing users' quiz
+            progress as part of its described learning functionality.
+            Google Play Billing operates separately to process purchases
+            and make purchase status available to the app.
+          </p>
+
+          <p>
+            Depending on your device settings, the operating system may
+            include certain app data in device backups. Those backups
+            are governed by your device and account settings.
+          </p>
+
+          <p>
+            Uninstalling the app or clearing its data may remove locally
+            stored progress and cached purchase status. This does not
+            necessarily remove a completed purchase from your Google Play
+            account. The app may need to check Google Play Billing again
+            to determine whether premium access can be restored.
           </p>
         </section>
 
         <section id="permissions">
-          <h2><span class="num">5.</span> Device permissions</h2>
+          <h2><span class="num">6.</span> Device permissions</h2>
+
           <p>
-            Python Quizy requests the device's internet permission solely so the in-app
-            "Privacy Policy" link can open this page. It does not request access to your camera,
-            microphone, contacts, location, photos, or any other sensitive device permission.
-            The only storage it uses is its own private app folder, which is set up automatically
-            by the operating system and requires no permission prompt.
+            Python Quizy may require internet access to load this Privacy
+            Policy and to communicate with Google Play Billing on Android.
+          </p>
+
+          <p>
+            The app's learning features do not inherently require access
+            to your camera, microphone, contacts, location, or photos.
+            The permissions requested by a particular release may depend
+            on the app's dependencies and platform requirements.
+          </p>
+
+          <p>
+            App-specific storage is managed by the operating system.
+            Please review the permission prompts displayed by your
+            device when installing or using the app.
           </p>
         </section>
 
         <section id="your-choices">
-          <h2><span class="num">6.</span> Your choices &amp; deleting your data</h2>
+          <h2><span class="num">7.</span> Your choices and deleting your data</h2>
+
+          <h3>Delete local app data</h3>
+
           <p>
-            Because everything is stored locally, you're always in full control of it:
+            You can generally remove locally stored progress by using
+            your device's app settings to clear Python Quizy's data,
+            where that option is available.
           </p>
-          <ul>
-            <li><strong>Clear app data:</strong> use your device's Settings → Apps → Python Quizy → "Clear data" (or the equivalent on your platform) to erase all saved progress instantly.</li>
-            <li><strong>Uninstall the app:</strong> removing the app deletes its private storage folder, including the progress database, along with it.</li>
-            <li><strong>No deletion requests needed:</strong> since we never receive or hold a copy of your data, there's no "request my data be deleted" step to go through with us — clearing it on your device is the whole process.</li>
-          </ul>
+
+          <h3>Uninstall the app</h3>
+
+          <p>
+            Uninstalling Python Quizy normally removes its local app data,
+            subject to the operating system's backup and storage behavior.
+          </p>
+
+          <h3>Manage purchases</h3>
+
+          <p>
+            Premium purchases are associated with Google Play's purchase
+            system, rather than solely with the local progress database.
+            Removing the app does not necessarily cancel or erase a
+            completed purchase. Google Play's purchase and refund
+            procedures apply.
+          </p>
+
+          <h3>Privacy questions</h3>
+
+          <p>
+            If you have questions about information handled by Python
+            Quizy, contact us using the email address in Section 10.
+            We will review requests relating to information for which
+            we are responsible.
+          </p>
         </section>
 
         <section id="children">
-          <h2><span class="num">7.</span> Children's privacy</h2>
+          <h2><span class="num">8.</span> Children's privacy</h2>
+
           <p>
-            Python Quizy does not collect personal information from anyone, including children
-            under 13 (or the relevant minimum age in your region). Because the app has no
-            accounts and no data collection, and its only network activity is loading this
-            static Privacy Policy page on request, it does not knowingly collect or process
-            personal information from children in a way that would require parental consent
-            under laws such as COPPA.
+            Python Quizy is an educational app. The app does not require
+            users to create a separate account or provide personal
+            information to use its core learning features.
+          </p>
+
+          <p>
+            Purchases made through Google Play are subject to Google's
+            account, payment, age-related, and parental-control
+            requirements where applicable.
+          </p>
+
+          <p>
+            We do not knowingly request personal information from children
+            through the app's core quiz functionality. If you believe
+            personal information has been provided to us inappropriately,
+            please contact us so we can review the matter.
           </p>
         </section>
 
         <section id="changes">
-          <h2><span class="num">8.</span> Changes to this policy</h2>
+          <h2><span class="num">9.</span> Changes to this policy</h2>
+
           <p>
-            If this Privacy Policy ever changes — for example, if a future version of the app
-            adds a feature that does handle data differently — we will update this page and
-            revise the "Last updated" date at the top. We encourage you to check back
-            occasionally if you'd like to stay informed.
+            We may update this Privacy Policy when the app's features,
+            billing implementation, data practices, or applicable
+            requirements change.
+          </p>
+
+          <p>
+            When we make changes, we will update the policy on this page
+            and revise the "Last updated" date. We encourage users to
+            review the policy periodically.
           </p>
         </section>
 
         <section id="contact">
-          <h2><span class="num">9.</span> Contact us</h2>
+          <h2><span class="num">10.</span> Contact us</h2>
+
           <p>
-            If you have any questions about this Privacy Policy or how Python Quizy handles
-            data, reach out at:
+            If you have questions about this Privacy Policy or how
+            Python Quizy handles information, please contact us:
           </p>
+
           <p>
-            📧 <a href="mailto:isaacgathogo56@gmail.com">isaacgathogo56@gmail.com</a>
+            Email:
+            <a href="mailto:isaacgathogo56@gmail.com">
+              isaacgathogo56@gmail.com
+            </a>
           </p>
         </section>
 
       </article>
     </main>
+
   </div>
 </div>
 
 <footer>
   <div class="wrap">
-    © 2026 Python Quizy. This policy is written to be clear and specific to what the app
-    actually does — it is not a substitute for legal advice.
+    © 2026 Python Quizy. This policy describes the app's intended
+    information-handling practices and is not a substitute for legal advice.
   </div>
 </footer>
 
 <script>
-  // Show the mobile collapsible TOC only below the 800px breakpoint,
-  // and hide the sticky desktop TOC in that case (pure progressive
-  // enhancement — both versions are static HTML/CSS without this).
   function syncTocForViewport() {
-    var mobileToc = document.querySelector('details.toc-mobile');
-    var desktopToc = document.querySelector('nav.toc');
+    const mobileToc = document.getElementById('mobile-toc');
+    const desktopToc = document.getElementById('desktop-toc');
+
+    if (!mobileToc || !desktopToc) {
+      return;
+    }
+
     if (window.innerWidth <= 800) {
       mobileToc.style.display = 'block';
+      desktopToc.style.display = 'none';
     } else {
       mobileToc.style.display = 'none';
+      desktopToc.style.display = 'block';
     }
   }
+
   syncTocForViewport();
   window.addEventListener('resize', syncTocForViewport);
 </script>
